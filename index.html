@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tengo una propuesta...</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { height: -webkit-fill-available; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(192, 132, 252, .28), transparent 32%),
+        radial-gradient(circle at 85% 80%, rgba(167, 139, 250, .25), transparent 34%),
+        linear-gradient(135deg, #2e1065 0%, #581c87 48%, #312e81 100%);
+      color: #f8fafc;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: .28;
+      pointer-events: none;
+    }
+    body::before { width: 180px; height: 180px; background: #e879f9; top: -70px; right: -50px; }
+    body::after { width: 140px; height: 140px; background: #a78bfa; bottom: -45px; left: -35px; }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, .10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .20);
+      border-radius: 28px;
+      padding: 34px 24px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 24px 55px rgba(20, 5, 45, .45), inset 0 1px rgba(255,255,255,.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 350px;
+    }
+
+    .step { display: none; width: 100%; flex-direction: column; align-items: center; justify-content: center; animation: fadeIn .4s ease-out forwards; }
+    .step.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    h1 { font-size: 2.45rem; font-weight: 800; letter-spacing: -.8px; margin-bottom: 25px; color: #fff; text-shadow: 0 3px 18px rgba(236, 72, 153, .32); }
+    p.question { font-size: 1.28rem; font-weight: 650; line-height: 1.45; margin-bottom: 26px; color: #faf5ff; }
+
+    .btn {
+      padding: 16px 25px;
+      font-size: 1.08rem;
+      font-weight: 750;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 16px rgba(0,0,0,.24);
+    }
+    .btn:active { transform: scale(.96); }
+    .btn-hand { background: linear-gradient(135deg, #c084fc, #7c3aed); color: white; font-size: 2.5rem; padding: 18px 38px; border-radius: 21px; box-shadow: 0 8px 25px rgba(124,58,237,.48); }
+    .btn-yes { background: linear-gradient(135deg, #d946ef, #9333ea); color: white; width: 100%; box-shadow: 0 6px 22px rgba(168, 85, 247, .4); }
+
+    .btn-container { display: flex; flex-direction: column; gap: 14px; width: 100%; position: relative; align-items: center; min-height: 130px; }
+    .btn-no {
+      background: linear-gradient(135deg, #a855f7, #6d28d9);
+      color: white;
+      position: absolute;
+      bottom: 0;
+      padding: 12px 25px;
+      font-size: 1rem;
+      white-space: nowrap;
+      z-index: 20;
+      transition: left .16s ease, top .16s ease, transform .16s ease;
+    }
+
+    .options-grid { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+    .btn-option { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #fff; padding: 17px 18px; font-size: 1.08rem; border-radius: 16px; text-align: center; width: 100%; cursor: pointer; }
+    .btn-option:active { background: rgba(255,255,255,.25); }
+
+    textarea { width: 100%; min-height: 115px; resize: vertical; border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 15px; margin-bottom: 14px; background: rgba(255,255,255,.12); color: white; font-size: 1rem; outline: none; }
+    textarea::placeholder { color: rgba(255,255,255,.72); }
+    .btn-send { width: 100%; background: linear-gradient(135deg, #25d366, #128c7e); color: white; }
+    .final-text { font-size: 1.38rem; font-weight: 700; color: #fce7f3; line-height: 1.55; }
+    .emoji-big { font-size: 4.5rem; margin-top: 16px; display: block; animation: pulse 1.5s infinite ease-in-out; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="AmorDePerros.mp3" loop preload="auto"></audio>
+
+  <div class="card">
+    <div class="step active" id="step-1">
+      <h1>Holis bonito</h1>
+      <button class="btn btn-hand" id="btn-start" aria-label="Comenzar">👋</button>
+    </div>
+
+    <div class="step" id="step-2">
+      <p class="question">¿Y si nos dejamos de dar vueltas y nos llenamos de besos este sábado? 🥰😚</p>
+      <div class="btn-container" id="btn-container">
+        <button class="btn btn-yes" id="btn-yes">Obveeeo mi amorrrrrr 💖</button>
+        <button class="btn btn-no" id="btn-no">No 😱😜</button>
+      </div>
+    </div>
+
+    <div class="step" id="step-3">
+      <p class="question">¿Qué hachemo'? 🥂</p>
+      <div class="options-grid">
+        <button class="btn-option" id="btn-drink">Tomamos algo 🍷🍹</button>
+        <button class="btn-option" id="btn-other">Tengo otra propuesta ✨</button>
+      </div>
+    </div>
+
+    <div class="step" id="step-4">
+      <p class="question">¿Cuál es tu propuesta? 😍</p>
+      <textarea id="proposal" placeholder="Contame que te gustaría hacer..."></textarea>
+      <button class="btn btn-send" id="btn-send">Enviar por WhatsApp 💬</button>
+    </div>
+
+    <div class="step" id="step-5">
+      <p class="final-text">Te voy a escribir el sábado.<br>Que tengas una hermosa semana 💜</p>
+      <span class="emoji-big">😘</span>
+    </div>
+  </div>
+
+  <script>
+    const MI_NUMERO = "5491167394938";
+    const audio = document.getElementById('bg-music');
+    const btnNo = document.getElementById('btn-no');
+    const container = document.getElementById('btn-container');
+    let noAttempts = 0;
+
+    document.getElementById('btn-start').addEventListener('click', () => {
+      audio.play().catch(() => {});
+      showStep(2);
+    });
+
+    function moveNoButton(event) {
+      if (event) event.preventDefault();
+      noAttempts++;
+      const bounds = container.getBoundingClientRect();
+      const buttonWidth = btnNo.offsetWidth;
+      const buttonHeight = btnNo.offsetHeight;
+      const maxLeft = Math.max(0, bounds.width - buttonWidth);
+      const maxTop = Math.max(52, bounds.height - buttonHeight);
+      let left = Math.random() * maxLeft;
+      let top = 52 + Math.random() * Math.max(0, maxTop - 52);
+      btnNo.style.left = `${left}px`;
+      btnNo.style.top = `${top}px`;
+      btnNo.style.bottom = 'auto';
+      btnNo.style.transform = `rotate(${(Math.random() * 12) - 6}deg)`;
+    }
+    btnNo.addEventListener('mouseenter', moveNoButton);
+    btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+    btnNo.addEventListener('click', moveNoButton);
+
+    document.getElementById('btn-yes').addEventListener('click', () => showStep(3));
+
+    document.getElementById('btn-drink').addEventListener('click', () => {
+      showStep(5);
+      // Emojis escritos con \u{...} para que nunca se corrompan sin importar
+      // cómo se guarde o transfiera el archivo (evita el problema del "�").
+      const msg = '¡Acepto! Me encantaría verte ' + String.fromCodePoint(0x1F60D);
+      setTimeout(() => sendWhatsApp(msg), 2500);
+    });
+
+    document.getElementById('btn-other').addEventListener('click', () => showStep(4));
+
+    document.getElementById('btn-send').addEventListener('click', () => {
+      const proposal = document.getElementById('proposal').value.trim();
+      if (!proposal) {
+        document.getElementById('proposal').focus();
+        return;
+      }
+      const heart = String.fromCodePoint(0x1F60D);
+      sendWhatsApp(`¡Tengo otra propuesta! ${heart}\n\n${proposal}`);
+    });
+
+    function sendWhatsApp(message) {
+      const encoded = encodeURIComponent(message);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const webUrl = `https://wa.me/${MI_NUMERO}?text=${encoded}`;
+
+      if (isMobile) {
+        // En celular probamos primero el esquema nativo de la app (whatsapp://)
+        // para que abra directo la app, sin pasar por el navegador.
+        const appUrl = `whatsapp://send?phone=${MI_NUMERO}&text=${encoded}`;
+        const start = Date.now();
+        window.location.href = appUrl;
+
+        // Si a los ~1.2s seguimos en la página (la app no abrió, por ej.
+        // no está instalada o es un navegador in-app raro), caemos al link
+        // universal wa.me como respaldo.
+        setTimeout(() => {
+          if (Date.now() - start < 2000 && document.visibilityState !== 'hidden') {
+            window.location.href = webUrl;
+          }
+        }, 1200);
+      } else {
+        window.location.href = webUrl;
+      }
+    }
+
+    function showStep(number) {
+      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+      document.getElementById(`step-${number}`).classList.add('active');
+    }
+  </script>
+</body>
+</html>
